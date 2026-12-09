@@ -103,7 +103,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .familien li{display:grid;grid-template-columns:clamp(96px,12.5vw,210px) 1fr;gap:18px;align-items:center;padding:clamp(14px,1.6vw,26px) 0}
 .familien li>b{font:900 clamp(6rem,12vw,12rem)/.76 var(--titel);color:var(--korn);letter-spacing:-.05em}
 .familien p{margin-top:6px;color:#DCE7DD}.familien p a{display:inline-block;padding:3px 0;color:#fff}
-.wls-unten .partnerlogo{display:block;width:min(170px,calc(100% - 28px));height:auto;min-height:0;object-fit:contain;margin-top:14px;padding:10px 14px;background:#fff;border-radius:12px;box-sizing:content-box}
 
 /* Karriere */
 .karriere{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(30px,6vw,110px);align-items:start;padding:var(--luft) var(--rand);background:linear-gradient(180deg,#D3E5EE 0%,#EBF3F5 55%,var(--milch) 100%)}
