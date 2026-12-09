@@ -25,9 +25,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 /* Kopf */
 .kopf{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:flex-end;height:76px;padding:0 var(--rand);transition:background .25s,box-shadow .25s}
 .kopf.fest{background:var(--milch);box-shadow:0 1px 0 #14301f24}
-.kopf-logo{position:absolute;left:var(--rand);top:0;background:#fff;border-radius:0 0 18px 18px;padding:14px 18px 16px;transition:transform .3s var(--weich);transform-origin:0 0}
+.kopf-logo{position:absolute;left:var(--rand);top:18px;transition:transform .3s var(--weich);transform-origin:0 0}
 .kopf-logo img{width:clamp(92px,9vw,124px);height:auto}
-.fest .kopf-logo{transform:scale(.56)}
+.fest .kopf-logo{transform:translateY(-9px) scale(.5)}
 .kopf nav{display:flex;gap:clamp(14px,2vw,30px);align-items:center;font:600 1.04rem/1 var(--titel)}
 .kopf nav a{text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 2px no-repeat;transition:background-size .25s var(--weich)}
 .kopf nav a[aria-current]{background-size:100% 2px}
@@ -170,7 +170,7 @@ address{font-style:normal;margin-top:26px}
 @media(max-width:1000px){.kopf nav{display:none}.menue-knopf{display:block}}
 @media(max-width:800px){
 html{scroll-padding-top:70px}
-.kopf{height:66px}.kopf-logo{padding:10px 14px 12px}
+.kopf{height:66px}.kopf-logo{top:12px}
 .start{height:clamp(740px,100svh,900px)}
 .start-text,.tiere-kopf,.kunden-kopf,.wls-oben,.wls-unten,.produkte-kopf,.zert,.kontakt{grid-template-columns:minmax(0,1fr)}
 .start-text{padding-top:132px;gap:18px}.start h1{font-size:clamp(2.9rem,14.2vw,5.6rem)}
