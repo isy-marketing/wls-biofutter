@@ -1,0 +1,189 @@
+@font-face{font-family:Gabarito;src:url(../fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(../fonts/atkinson-next.woff2) format("woff2");font-weight:400 800;font-display:swap}
+/* Ziffern aus Gabarito, weil die Null in Atkinson durchgestrichen ist */
+@font-face{font-family:"Atkinson Next";src:url(../fonts/gabarito.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+30-39}
+:root{--korn:#EEC216;--korn-hell:#FBEFB9;--wiese:#5D9541;--wiese-tief:#356626;--fichte:#14301F;--berg:#2D5E73;--dunst:#E4EEF0;--milch:#FBFCF7;--braun:#8C6A4E;--grau:#4B5A50;
+--rand:clamp(20px,5vw,88px);--luft:clamp(80px,11vw,168px);--titel:Gabarito,"Trebuchet MS",sans-serif;--text:"Atkinson Next",Verdana,sans-serif;--weich:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--milch);color:var(--fichte);font:400 clamp(1.06rem,1rem + .25vw,1.2rem)/1.6 var(--text);overflow-x:clip}
+img,svg{display:block;max-width:100%}picture{display:contents}source{display:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--titel);font-weight:800;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.5rem,1.4rem + 4.4vw,5.4rem);letter-spacing:-.025em}
+h3{font-size:clamp(1.35rem,1.15rem + .7vw,1.8rem);line-height:1.15;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--berg);outline-offset:3px;border-radius:4px}
+.dunkel :focus-visible{outline-color:var(--korn)}
+.sprung{position:fixed;left:12px;top:-80px;z-index:50;background:#fff;padding:12px 18px}.sprung:focus{top:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 26px;border:0;border-radius:12px;background:var(--fichte);color:#fff;font:700 1.08rem/1.2 var(--titel);text-decoration:none;transition:background .2s,transform .15s}
+.knopf:active{transform:scale(.97)}
+.knopf-korn{background:var(--korn);color:var(--fichte)}
+@media(hover:hover){.knopf:hover{background:var(--wiese-tief)}.knopf-korn:hover{background:#fff}}
+
+/* Kopf */
+.kopf{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:flex-end;height:76px;padding:0 var(--rand);transition:background .25s,box-shadow .25s}
+.kopf.fest{background:var(--milch);box-shadow:0 1px 0 #14301f24}
+.kopf-logo{position:absolute;left:var(--rand);top:0;background:#fff;border-radius:0 0 18px 18px;padding:14px 18px 16px;transition:transform .3s var(--weich);transform-origin:0 0}
+.kopf-logo img{width:clamp(92px,9vw,124px);height:auto}
+.fest .kopf-logo{transform:scale(.56)}
+.kopf nav{display:flex;gap:clamp(14px,2vw,30px);align-items:center;font:600 1.04rem/1 var(--titel)}
+.kopf nav a{text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 2px no-repeat;transition:background-size .25s var(--weich)}
+.kopf nav a[aria-current]{background-size:100% 2px}
+@media(hover:hover){.kopf nav a:hover{background-size:100% 2px}}
+.menue-knopf{display:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--fichte);color:#fff;font:700 1rem/1 var(--titel)}
+.menue{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:24px var(--rand);background:var(--fichte);color:#fff}
+.menue nav{display:grid;margin-top:9vh}.menue nav a{font:800 clamp(2rem,10vw,3rem)/1.35 var(--titel);text-decoration:none}
+.menue button{float:right;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--korn);color:var(--fichte);font:700 1rem/1 var(--titel)}
+
+/* Start */
+.start{--d:min(0px,calc(53svh - 36.5vw));position:relative;height:clamp(640px,100svh,1080px);overflow:hidden;background:linear-gradient(180deg,#B9D5E6 0%,#D3E5EE 38%,#EBF3F5 68%,#FAFCFB 100%);isolation:isolate}
+.start-text{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:24px clamp(24px,5vw,90px);align-items:end;padding:clamp(150px,20svh,206px) var(--rand) 0}
+.start h1{font-size:clamp(3.1rem,min(7.9vw,13.5svh),8.4rem);line-height:.9;letter-spacing:-.04em}
+.start-text p{font-size:clamp(1.12rem,1rem + .5vw,1.4rem);line-height:1.45;margin-bottom:20px;max-width:27em}
+.pano{position:absolute;z-index:1;left:50%;bottom:calc(13.5vw + var(--d));width:max(100%,1150px);height:auto;max-width:none;transform:translateX(-50%)}
+.p4{fill:var(--p4)}.p3{fill:var(--p3)}.p2{fill:var(--p2)}.p1{fill:var(--p1)}
+.start .pano{--p4:#C6D9E2;--p3:#B3CDC4;--p2:#82AD7C;--p1:#4F8A4A;-webkit-mask-image:linear-gradient(to bottom,transparent 4%,rgba(0,0,0,.35) 22%,#000 48%);mask-image:linear-gradient(to bottom,transparent 4%,rgba(0,0,0,.35) 22%,#000 48%)}
+.baeume{position:absolute;z-index:1;bottom:calc(14.6vw + var(--d));right:4vw;width:23vw;height:auto;fill:var(--fichte)}
+.kuh{position:absolute;z-index:2;left:0;bottom:calc(-7vw + var(--d));width:100%;height:auto;max-width:none}
+@media(prefers-reduced-motion:no-preference){
+.start h1 span{display:block;animation:auf .9s var(--weich) both}.start h1 span+span{animation-delay:.08s}
+.start .pano{animation:berg 1.3s var(--weich) both}.kuh,.baeume{animation:wiese 1.1s var(--weich) both}
+@keyframes auf{from{transform:translateY(40px);opacity:0}}@keyframes berg{from{transform:translate(-50%,90px)}}@keyframes wiese{from{transform:translateY(60px)}}}
+.start h1 span{display:block}
+
+/* Ohrmarke */
+.marke{--m:var(--korn);position:relative;display:inline-grid;place-items:center;min-height:48px;padding:9px 16px 10px;margin-top:17px;border:0;border-radius:9px;background:var(--m);color:var(--fichte);font:700 1.14rem/1.1 var(--titel);text-decoration:none;transition:background .18s,transform .18s var(--weich);transform-origin:50% -10px}
+.marke::before{content:"";position:absolute;left:50%;top:-17px;width:30px;height:18px;transform:translateX(-50%);background:radial-gradient(circle at 50% 9px,transparent 4px,var(--m) 4.6px);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);transition:background .18s}
+
+/* Tiere */
+.tiere{padding:var(--luft) 0 var(--luft)}
+.tiere-kopf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,6vw,110px);align-items:end;padding:0 var(--rand);margin-bottom:clamp(36px,5vw,72px)}
+.braunvieh{position:relative;margin-left:var(--rand)}
+.braunvieh img{width:100%;height:clamp(380px,50vw,820px);object-fit:cover;object-position:38% 40%;border-radius:28px 0 0 28px}
+.mehlmaul{position:absolute;right:0;bottom:0;max-width:min(430px,80%);padding:26px var(--rand) 0 30px;background:var(--milch);border-radius:28px 0 0 0}
+.mehlmaul b{font:800 1.5rem/1.1 var(--titel);display:block;margin-bottom:6px}
+.hof{display:grid;grid-template-columns:1.12fr 1.5fr;grid-template-rows:auto auto;gap:clamp(14px,1.8vw,28px);padding:clamp(56px,8vw,120px) var(--rand) 0}
+.hof h3{align-self:end;font-size:clamp(1.8rem,1.2rem + 2vw,3rem);line-height:1.05;padding-bottom:10px}
+.hof a{position:relative;display:block;overflow:hidden;border-radius:22px;text-decoration:none}
+.hof img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--weich)}
+.hof .marke{position:absolute;left:24px;top:14px;font-size:1.3rem;padding:12px 20px}
+.hof .schwein{aspect-ratio:2/1}.hof .ziege{grid-row:span 2}.hof .ziege img{object-position:50% 80%}
+.hof .schwein{grid-column:2;grid-row:1}.hof .ziege{grid-column:1;grid-row:2;aspect-ratio:1}.hof .huhn{grid-column:2;grid-row:2}
+@media(hover:hover){.hof a:hover img{transform:scale(1.03)}.hof a:hover .marke{transform:rotate(-5deg)}}
+
+/* Kunden */
+.kunden{background:var(--dunst)}
+.kunden-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(30px,5vw,90px);align-items:center;padding:var(--luft) 0 clamp(40px,6vw,80px) var(--rand)}
+.kunden-kopf p{max-width:33em;margin-top:26px}
+.kunden-kopf img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:45% 50%;border-radius:28px 0 0 28px}
+.zahl{display:inline-block;min-width:1.1em;font-variant-numeric:tabular-nums;color:var(--wiese-tief)}
+.stimme{margin:0 var(--rand) clamp(48px,6vw,90px);padding-left:clamp(20px,3vw,40px);border-left:6px solid var(--korn);max-width:1100px}
+.stimme blockquote{margin:0}.stimme p{font:600 clamp(1.45rem,1.05rem + 1.5vw,2.35rem)/1.25 var(--titel);letter-spacing:-.01em;color:var(--fichte);max-width:34em}
+.stimme figcaption{margin-top:18px;font-size:1.05rem;color:var(--grau)}.stimme figcaption b{color:var(--fichte)}
+.herde{position:relative;overflow:hidden}
+.herde-steuer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;padding:0 var(--rand)}
+.herde-steuer label{font:700 1.25rem/1.2 var(--titel)}
+.herde-steuer input{flex:1 1 260px;max-width:520px;height:48px;margin:0;background:none;appearance:none;-webkit-appearance:none}
+.herde-steuer input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:var(--fichte)}
+.herde-steuer input::-moz-range-track{height:8px;border-radius:8px;background:var(--fichte)}
+.herde-steuer input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-16px;border:4px solid var(--fichte);border-radius:12px;background:var(--korn)}
+.herde-steuer input::-moz-range-thumb{width:34px;height:34px;border:4px solid var(--fichte);border-radius:12px;background:var(--korn)}
+.herde svg{width:100%;height:auto;margin-top:-1vw}
+.herde .pano-klein{--p4:#C9DCE1;--p3:#9FBFC6;--p2:#86AE8B;--p1:#79A868}
+.k{transition:transform .45s var(--weich),opacity .25s;transform-box:fill-box;transform-origin:50% 100%}.k.weg{transform:scale(0);opacity:0;pointer-events:none}
+.name{position:absolute;z-index:3;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;margin:0}.name.da{opacity:1}
+
+/* WLS */
+.wls{background:var(--fichte);color:#fff;padding:var(--luft) 0}
+.wls-oben{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px clamp(24px,6vw,110px);align-items:end;padding:0 var(--rand)}
+.wls-unten{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:stretch;margin-top:clamp(44px,6vw,90px);padding-right:var(--rand)}
+.wls-unten img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 60%;border-radius:0 28px 28px 0}
+.familien li{display:grid;grid-template-columns:clamp(96px,12.5vw,210px) 1fr;gap:18px;align-items:center;padding:clamp(14px,1.6vw,26px) 0}
+.familien li>b{font:900 clamp(6rem,12vw,12rem)/.76 var(--titel);color:var(--korn);letter-spacing:-.05em}
+.familien p{margin-top:6px;color:#DCE7DD}.familien p a{display:inline-block;padding:3px 0;color:#fff}
+
+/* Produkte */
+.produkte{padding:var(--luft) var(--rand)}
+.produkte-kopf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,6vw,110px);align-items:end;margin-bottom:clamp(36px,5vw,70px)}
+.linie{display:grid;grid-template-columns:minmax(150px,.36fr) 1fr;gap:6px 30px;align-items:center;padding:16px 0 22px;border-top:2px solid var(--fichte)}
+.marken{display:flex;flex-wrap:wrap;gap:6px 12px}
+.marken .marke{min-width:84px}@media(min-width:801px){.produkte .marken .marke{min-width:108px;min-height:58px;font-size:1.4rem;padding-inline:20px}}
+.marke[aria-pressed=true]{--m:var(--fichte);color:#fff;transform:rotate(-4deg)}
+.marke:active{transform:scale(.96)}
+@media(hover:hover){.marken .marke:hover:not([aria-pressed=true]){--m:#FFD83B;transform:rotate(-4deg)}}
+.andere{margin-top:clamp(40px,5vw,72px)}
+.andere details{border-top:2px solid var(--fichte)}.andere details:last-child{border-bottom:2px solid var(--fichte)}
+.andere summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;cursor:pointer;list-style:none;font:800 clamp(1.35rem,1.15rem + .7vw,1.8rem)/1.15 var(--titel)}
+.andere summary::-webkit-details-marker{display:none}
+.andere summary span{font:400 1.05rem var(--text);color:var(--grau)}
+.andere summary::after{content:"";flex:none;width:14px;height:14px;margin-right:6px;border:solid;border-width:0 3px 3px 0;transform:translateY(-4px) rotate(45deg);transition:transform .25s var(--weich)}.andere summary span{margin-left:auto}
+.andere details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.andere .marken{padding:0 0 30px}
+.merk{position:sticky;bottom:18px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;width:fit-content;max-width:100%;margin:34px 0 0 auto;padding:12px 12px 12px 24px;border-radius:18px;background:var(--fichte);color:#fff;font-weight:600}
+.merk[hidden]{display:none}
+
+/* Zertifizierung */
+.zert{background:var(--korn-hell);padding:var(--luft) var(--rand);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(30px,6vw,110px);align-items:start}
+.zert-kopf{position:sticky;top:120px}.zert-kopf p{margin-top:24px;max-width:30em}
+.zert h3{margin:0 0 14px}.zert ul+h3{margin-top:52px}
+.zert li{display:grid;grid-template-columns:104px 1fr auto;gap:6px 22px;align-items:center;margin-bottom:10px;padding:14px 22px 14px 14px;border-radius:16px;background:#fff}
+.zert img{width:104px;height:78px;object-fit:contain}
+.zert b{font:700 1.25rem/1.2 var(--titel)}.zert li p{font-size:1rem;line-height:1.45;color:var(--grau)}
+.zert li a{display:inline-flex;align-items:center;min-height:48px;font:700 1.05rem/1 var(--titel)}
+
+/* Kontakt */
+.kontakt{background:var(--dunst);padding:var(--luft) var(--rand) clamp(40px,6vw,90px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px clamp(30px,6vw,110px);align-items:start}
+.kontakt-info>p{margin-top:24px;max-width:30em}
+.telefon{display:block;width:fit-content;margin:26px 0 8px;font:800 clamp(2rem,1.2rem + 2.7vw,3.5rem)/1.1 var(--titel);letter-spacing:-.02em;text-decoration-color:var(--korn);text-decoration-thickness:5px}
+address{font-style:normal;margin-top:26px}
+.formular-huelle{position:relative;padding-top:clamp(190px,20vw,270px)}
+.kuhkopf{position:absolute;right:7%;top:0;width:clamp(230px,24.5vw,330px);height:auto;overflow:visible}
+.formular{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:clamp(22px,3vw,42px);border-radius:28px;background:var(--fichte);color:#fff}
+.breit{grid-column:1/-1}
+.feld label,.sorten b{display:block;margin-bottom:7px;font:700 1.05rem/1.3 var(--titel)}
+.feld input,.feld textarea{width:100%;min-height:54px;padding:12px 15px;border:2px solid transparent;border-radius:11px;background:#fff;color:var(--fichte)}
+.feld textarea{resize:vertical;min-height:120px}
+.feld [aria-invalid=true]{border-color:#FF9A7A}.fehler{font-size:1rem;color:#FFC3AE}.fehler:not(:empty){margin-top:6px}
+.sorten .marken{margin:0}.sorten[hidden]{display:none}
+.sorten .marke{font-size:1rem}
+.formular small{font-size:1rem;line-height:1.5;color:#DCE7DD}.formular .knopf{margin-bottom:14px}
+.meldung:not(:empty){padding:14px 18px;border-radius:11px;background:var(--korn);color:var(--fichte);font-weight:600}.meldung.schlecht{background:#FFD9CB}
+.falle{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:no-preference){.lid{animation:blinzeln 6s infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes blinzeln{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.maul{animation:kauen 2.4s ease-in-out infinite}@keyframes kauen{0%,100%{transform:none}30%{transform:translate(5px,4px)}65%{transform:translate(-4px,2px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.lid{display:none}}
+
+/* Fuß */
+.fuss{position:relative;background:linear-gradient(var(--dunst),#F9E9A8 62%);overflow:hidden}
+.fuss .pano-fuss{--p4:#AFC9CF;--p3:#6F9AA3;--p2:#3B6F5A;--p1:#14301F;width:max(100%,1150px);max-width:none;height:auto;margin-left:min(0px,calc((100vw - 1150px)*.22))}
+.gipfel text{font:600 15px var(--titel);fill:var(--fichte);text-anchor:middle}.gipfel path{stroke:var(--fichte);stroke-width:1.2}
+.fuss-unten{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;margin-top:-1px;padding:10px var(--rand) 40px;background:var(--fichte);color:#fff}
+.fuss-unten nav{display:flex;flex-wrap:wrap;gap:4px 26px}.fuss-unten nav a{padding:11px 0}
+.fuss-unten p{font-size:1rem;color:#DCE7DD}
+.anrufen{display:none}
+
+/* Unterseiten */
+.seite{max-width:800px;margin:0 auto;padding:40px var(--rand) 100px}.seite h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:44px 0 24px}.seite h2{font-size:1.65rem;letter-spacing:-.01em;margin:42px 0 10px}.seite p{margin-bottom:14px;overflow-wrap:break-word}.seite ul{list-style:disc;padding-left:1.2em}.seite .zurueck img{width:130px;margin-bottom:12px;height:auto}.zurueck{display:inline-block}
+
+@media(max-width:1000px){.kopf nav{display:none}.menue-knopf{display:block}}
+@media(max-width:800px){
+html{scroll-padding-top:70px}
+.kopf{height:66px}.kopf-logo{padding:10px 14px 12px}
+.start{height:clamp(740px,100svh,900px)}
+.start-text,.tiere-kopf,.kunden-kopf,.wls-oben,.wls-unten,.produkte-kopf,.zert,.kontakt{grid-template-columns:minmax(0,1fr)}
+.start-text{padding-top:132px;gap:18px}.start h1{font-size:clamp(2.9rem,14.2vw,5.6rem)}
+.start-text p{margin-bottom:16px}
+.kuh{width:max(900px,135vw);left:-124px;bottom:-20px}.pano{bottom:140px;width:1000px}.baeume{display:none}
+.braunvieh{margin-left:0}.braunvieh img{border-radius:0;height:108vw;object-position:37% 50%}.mehlmaul{position:relative;max-width:none;margin:-34px 0 0 var(--rand);padding:22px var(--rand) 0 24px}
+.hof{grid-template-columns:1fr}.hof>*{grid-column:1!important;grid-row:auto!important}.hof .huhn{aspect-ratio:4/3}
+.kunden-kopf{padding-right:0}.kunden-kopf>div{padding-right:var(--rand)}
+.wls-unten{padding-right:0}.wls-unten img{height:78vw;border-radius:0}.familien{padding:0 var(--rand)}
+.linie{grid-template-columns:1fr}.marken{gap:6px 8px}.marken .marke{min-width:76px;padding-inline:13px}
+.zert-kopf{position:static}.zert li{grid-template-columns:76px 1fr;padding:12px 14px}.zert img{width:76px;height:60px}.zert li a{grid-column:2}
+.formular{grid-template-columns:1fr;margin:0 calc(var(--rand)*-.4)}
+.fuss-unten{padding-bottom:104px}
+.gipfel text{font-size:17px}
+.anrufen{position:fixed;inset:auto 12px 12px;z-index:15;display:flex;gap:8px;transform:translateY(140%);transition:transform .3s var(--weich)}.anrufen.da{transform:none}.anrufen a{flex:1;box-shadow:0 4px 18px #14301f4d}
+.merk{bottom:80px;width:100%;padding-left:18px}}

@@ -1,0 +1,11 @@
+# Adressen der alten WordPress-Seite und www auf die neue Seite leiten
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^impressum/?$ /impressum.html [R=301,L]
+RewriteRule ^onepage-default/datenschutzerklaerung/?$ /datenschutz.html [R=301,L]
+RewriteRule ^wp-content/uploads/.*/AGB\.pdf$ /agb.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/.*\.pdf$ /#zertifizierung [R=301,NE,L]
+RewriteCond %{HTTP_HOST} ^www\.wls-biofutter\.de$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ %{REQUEST_SCHEME}://wls-biofutter.de/$1 [R=301,L]
+</IfModule>
