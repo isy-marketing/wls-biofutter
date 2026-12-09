@@ -1,7 +1,7 @@
 <?php
 // Nimmt das Bewerbungsformular entgegen und schickt es mit Anhängen per E-Mail. Speichert nichts.
 declare(strict_types=1);
-const AN  = 'info@biofutter-wls.de';
+const AN  = 'a.weikmann@wls-biofutter.de';
 const VON = 'info@biofutter-wls.de'; // muss ein Postfach der eigenen Domain sein
 const MAX_DATEIEN = 3;
 const MAX_BYTES = 10 * 1024 * 1024;
