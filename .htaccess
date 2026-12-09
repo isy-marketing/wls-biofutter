@@ -2,6 +2,7 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^impressum/?$ /impressum.html [R=301,L]
+RewriteRule ^karriere/?$ /#karriere [R=301,NE,L]
 RewriteRule ^onepage-default/datenschutzerklaerung/?$ /datenschutz.html [R=301,L]
 RewriteRule ^wp-content/uploads/.*/AGB\.pdf$ /agb.pdf [R=301,L]
 RewriteRule ^wp-content/uploads/.*\.pdf$ /#zertifizierung [R=301,NE,L]
