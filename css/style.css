@@ -173,9 +173,10 @@ address{font-style:normal;margin-top:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.lid{display:none}}
 
 /* Fuß */
-.fuss{position:relative;background:linear-gradient(var(--dunst),#F9E9A8 62%);overflow:hidden}
-.fuss .pano-fuss{--p4:#AFC9CF;--p3:#6F9AA3;--p2:#3B6F5A;--p1:#14301F;width:max(100%,1150px);max-width:none;height:auto;margin-left:min(0px,calc((100vw - 1150px)*.22))}
-.gipfel text{font:600 15px var(--titel);fill:var(--fichte);text-anchor:middle}.gipfel path{stroke:var(--fichte);stroke-width:1.2}
+.fuss{position:relative;background:linear-gradient(180deg,#C9DEEA 0%,#DDEBF1 35%,#F1F6F5 70%);overflow:hidden}
+.fuss .pano-fuss{display:block;width:max(100%,1150px);max-width:none;height:auto;margin-left:min(0px,calc((100vw - 1150px)*.22))}
+.pano-fuss .fern{--p4:#DAE6ED;--p3:#CCDCE3;--p2:transparent;--p1:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 8%,rgba(0,0,0,.6) 30%,#000 55%);mask-image:linear-gradient(to bottom,transparent 8%,rgba(0,0,0,.6) 30%,#000 55%)}
+.pano-fuss .h3{fill:#B4CFA3}.pano-fuss .baum-fern{fill:#6E9A68}.pano-fuss .h2{fill:#86B468}.pano-fuss .h1{fill:#5A9444}.pano-fuss .h0{fill:var(--fichte)}
 .fuss-unten{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;margin-top:-1px;padding:10px var(--rand) 40px;background:var(--fichte);color:#fff}
 .fuss-unten nav{display:flex;flex-wrap:wrap;gap:4px 26px}.fuss-unten nav a{padding:11px 0}
 .fuss-unten p{font-size:1rem;color:#DCE7DD}
