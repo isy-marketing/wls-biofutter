@@ -88,4 +88,28 @@
     } catch { meldung.classList.add('schlecht'); meldung.textContent = 'Die Anfrage wurde nicht gesendet. Bitte rufen Sie an: 08261 7646-0.'; }
     knopf.disabled = false; knopf.textContent = 'Anfrage senden';
   });
+
+  /* Bewerbung */
+  const bw = $('#bewerbung');
+  if (bw) {
+    const bm = $('#b-meldung'), dateien = $('#b-dateien');
+    const regeln = {
+      'b-name': f => f.value.trim() ? '' : 'Bitte trag deinen Namen ein.',
+      'b-email': f => /^\S+@\S+\.\S{2,}$/.test(f.value.trim()) ? '' : 'Bitte trag deine E-Mail-Adresse ein.',
+      'b-dateien': f => { const l = [...f.files]; if (l.length > 3) return 'Bitte höchstens 3 Dateien anhängen.'; if (l.some(d => !/\.(pdf|jpe?g|png)$/i.test(d.name))) return 'Bitte nur PDF, JPG oder PNG anhängen.'; return l.reduce((a, d) => a + d.size, 0) > 10485760 ? 'Die Dateien sind zusammen größer als 10 MB.' : ''; }
+    };
+    const pruef = id => { const f = $('#' + id), t = regeln[id](f); $('#e' + id).textContent = t; t ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !t; };
+    Object.keys(regeln).forEach(id => $('#' + id).addEventListener(id === 'b-dateien' ? 'change' : 'input', e => { if (id === 'b-dateien' || e.target.hasAttribute('aria-invalid')) pruef(id); }));
+    bw.addEventListener('submit', async e => {
+      e.preventDefault(); bm.textContent = ''; bm.classList.remove('schlecht');
+      const falsch = Object.keys(regeln).filter(id => !pruef(id)); if (falsch.length) return $('#' + falsch[0]).focus();
+      const knopf = $('[type=submit]', bw); knopf.disabled = true; knopf.textContent = 'Wird gesendet';
+      try {
+        const r = await fetch(bw.action, { method: 'POST', body: new FormData(bw), headers: { Accept: 'application/json' } });
+        const j = await r.json(); if (!r.ok || !j.ok) throw j;
+        bw.reset(); bm.textContent = 'Deine Bewerbung ist gesendet. Wir melden uns bei dir.';
+      } catch (j) { bm.classList.add('schlecht'); bm.textContent = j && j.fehler === 'dateien' ? 'Bitte prüf die Anhänge: höchstens 3 Dateien (PDF, JPG, PNG) mit zusammen 10 MB.' : 'Die Bewerbung wurde nicht gesendet. Bitte ruf uns an: 08261 7646-0.'; }
+      knopf.disabled = false; knopf.textContent = 'Bewerbung senden';
+    });
+  }
 })();

@@ -79,27 +79,29 @@
 
 <section class="karriere" id="karriere">
   <!-- STELLENANZEIGE: Text hier ändern; ist die Stelle besetzt, den ganzen Abschnitt und den Menüpunkt „Karriere“ (zweimal oben) löschen -->
-  <div class="karriere-text">
-    <h2><span>Wir mischen Bio-Futter.</span> <span>Mischst du mit?</span></h2>
-    <span class="marke">Sontheim an der Brenz</span>
-    <h3>Produktionsmitarbeiter (m/w/d)</h3>
-    <p class="karriere-claim">Sicherer Arbeitsplatz. Starkes Team. Faire Bezahlung.</p>
-    <p>Verstärke unser Produktionsteam bei WLS! Du stellst mit uns Bio-Futtermittel her. Landwirtschaftliche und technische Grundkenntnisse sind von Vorteil. Dich erwarten ein familiäres Arbeitsumfeld, eigenverantwortliches Arbeiten und attraktive Zusatzleistungen.</p>
-    <p class="karriere-schluss">Werde Teil unseres Teams – wir freuen uns auf dich!</p>
-    <div class="karriere-aktion"><a class="knopf" href="mailto:info@biofutter-wls.de?subject=Bewerbung%20Produktionsmitarbeiter%20(m%2Fw%2Fd)">Jetzt bewerben</a><span>oder anrufen: <a href="tel:+49826176460">08261 7646-0</a></span></div>
+  <div class="karriere-kopf">
+    <div><h2><span>Wir mischen Bio-Futter.</span> <span>Mischst du mit?</span></h2>
+      <h3>Produktionsmitarbeiter (m/w/d)</h3><span class="marke">Sontheim an der Brenz</span></div>
+    <div class="karriere-listen">
+      <div><h4>Deine Aufgaben</h4><ul><li>Herstellung von Bio-Futtermittel</li><li>Eigenverantwortliches Arbeiten im Produktionsteam</li><li>Landwirtschaftliche und technische Grundkenntnisse von Vorteil</li></ul></div>
+      <div><h4>Das bieten wir dir</h4><ul><li>Krisensicherer Arbeitsplatz</li><li>Urlaubs- und Weihnachtsgeld</li><li>Freiwillige Bonuszahlungen</li><li>Betriebliche Altersvorsorge</li><li>Zusätzliche Verdienstmöglichkeiten</li><li>Arbeitskleidung inklusive Reinigung</li><li>Umkleiden und Duschen</li><li>Kostenloser Kaffee</li></ul></div>
+    </div>
   </div>
-  <div class="karriere-bieten">
-    <h3>Das bieten wir dir</h3>
-    <ul>
-      <li>Krisensicherer Arbeitsplatz</li>
-      <li>Urlaubs- und Weihnachtsgeld</li>
-      <li>Freiwillige Bonuszahlungen</li>
-      <li>Betriebliche Altersvorsorge</li>
-      <li>Zusätzliche Verdienstmöglichkeiten</li>
-      <li>Kostenlose Arbeitskleidung inklusive Reinigung</li>
-      <li>Umkleide- und Duschmöglichkeiten</li>
-      <li>Kostenloser Kaffee</li>
-    </ul>
+  <div class="karriere-unten">
+    <picture class="anzeige"><img src="img/stelle-produktion-1080.webp" srcset="img/stelle-produktion-640.webp 640w, img/stelle-produktion-1080.webp 1080w" sizes="(max-width:800px) 100vw, 45vw" width="1080" height="1350" loading="lazy" alt="Stellenanzeige: Die Kundschaft wartet schon. Produktionsmitarbeiter (m/w/d) in Sontheim an der Brenz. Im Bild schauen Kühe mit gelben Ohrmarken in die Kamera."></picture>
+    <form class="formular dunkel" id="bewerbung" action="bewerbung.php" method="post" enctype="multipart/form-data" novalidate>
+      <h3 class="breit">Jetzt bewerben</h3>
+      <p class="breit formular-hinweis">Familiäres Team, sicherer Arbeitsplatz, faire Bezahlung. Schick uns ein paar Zeilen, wir melden uns bei dir.</p>
+      <div class="feld"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="eb-name"><p class="fehler" id="eb-name"></p></div>
+      <div class="feld"><label for="b-email">E-Mail</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="eb-email"><p class="fehler" id="eb-email"></p></div>
+      <div class="feld"><label for="b-telefon">Telefon (freiwillig)</label><input id="b-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="50"></div>
+      <div class="feld"><label for="b-start">Ab wann kannst du anfangen? (freiwillig)</label><input id="b-start" name="start" maxlength="100"></div>
+      <div class="feld breit"><label for="b-nachricht">Kurz über dich (freiwillig)</label><textarea id="b-nachricht" name="nachricht" maxlength="4000"></textarea></div>
+      <div class="feld breit"><label for="b-dateien">Lebenslauf oder Zeugnisse (freiwillig)</label><input id="b-dateien" name="dateien[]" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="eb-dateien hb-dateien"><small class="feld-hilfe" id="hb-dateien">PDF, JPG oder PNG, höchstens 3 Dateien und zusammen 10 MB</small><p class="fehler" id="eb-dateien"></p></div>
+      <div class="falle" aria-hidden="true"><label>Bitte leer lassen<input name="webseite" tabindex="-1" autocomplete="off"></label></div>
+      <div class="breit"><button class="knopf knopf-korn" type="submit">Bewerbung senden</button><br><small>Wir nutzen deine Angaben nur für deine Bewerbung. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</small></div>
+      <p class="meldung breit" id="b-meldung" role="status"></p>
+    </form>
   </div>
 </section>
 
